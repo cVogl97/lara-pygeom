@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
+	<define/>
+	<materials/>
+	<solids>
+		<box name="World_s" x="5000" y="5000" z="5000" lunit="mm"/>
+		<tube name="Cryo_inner_wall_s" rmin="500.0" rmax="510.0" z="1050" startphi="0" deltaphi="360" lunit="mm" aunit="degree"/>
+	</solids>
+	<structure>
+		<volume name="cryo_inner_wall_l">
+			<materialref ref="G4_STAINLESS-STEEL"/>
+			<solidref ref="Cryo_inner_wall_s"/>
+		</volume>
+		<volume name="World_l">
+			<materialref ref="G4_Galactic"/>
+			<solidref ref="World_s"/>
+			<physvol name="Cryo_inner_wall_p">
+				<volumeref ref="cryo_inner_wall_l"/>
+			</physvol>
+		</volume>
+	</structure>
+	<userinfo>
+		<auxiliary auxtype="RMG_detector_meta" auxvalue=""/>
+	</userinfo>
+	<setup name="Default" version="1.0">
+		<world ref="World_l"/>
+	</setup>
+</gdml>
