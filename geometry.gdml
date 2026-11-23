@@ -5,17 +5,31 @@
 	<solids>
 		<box name="World_s" x="5000" y="5000" z="5000" lunit="mm"/>
 		<tube name="Cryo_inner_wall_s" rmin="500.0" rmax="510.0" z="1050" startphi="0" deltaphi="360" lunit="mm" aunit="degree"/>
+		<ellipsoid name="Cryo_inner_bottom_inner_surface" ax="500.0" by="500.0" cz="250" zcut1="-250" zcut2="1" lunit="mm"/>
+		<ellipsoid name="Cryo_inner_bottom_outer_surface" ax="510.0" by="510.0" cz="260" zcut1="-260" zcut2="0" lunit="mm"/>
+		<subtraction name="Cryo_inner_bottom_s">
+			<first ref="Cryo_inner_bottom_outer_surface"/>
+			<second ref="Cryo_inner_bottom_inner_surface"/>
+		</subtraction>
 	</solids>
 	<structure>
 		<volume name="cryo_inner_wall_l">
 			<materialref ref="G4_STAINLESS-STEEL"/>
 			<solidref ref="Cryo_inner_wall_s"/>
 		</volume>
+		<volume name="cryo_inner_bottom_l">
+			<materialref ref="G4_STAINLESS-STEEL"/>
+			<solidref ref="Cryo_inner_bottom_s"/>
+		</volume>
 		<volume name="World_l">
 			<materialref ref="G4_Galactic"/>
 			<solidref ref="World_s"/>
 			<physvol name="Cryo_inner_wall_p">
 				<volumeref ref="cryo_inner_wall_l"/>
+			</physvol>
+			<physvol name="Cryo_inner_bottom_p">
+				<volumeref ref="cryo_inner_bottom_l"/>
+				<position name="Cryo_inner_bottom_p_pos" x="0.000000000000000" y="0.000000000000000" z="-525.000000000000000" unit="mm"/>
 			</physvol>
 		</volume>
 	</structure>
