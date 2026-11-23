@@ -4,13 +4,22 @@
 	<materials/>
 	<solids>
 		<box name="World_s" x="5000" y="5000" z="5000" lunit="mm"/>
-		<tube name="Cryo_inner_wall_s" rmin="500.0" rmax="510.0" z="1050" startphi="0" deltaphi="360" lunit="mm" aunit="degree"/>
-		<ellipsoid name="Cryo_inner_bottom_inner_surface" ax="500.0" by="500.0" cz="250" zcut1="-250" zcut2="1" lunit="mm"/>
-		<ellipsoid name="Cryo_inner_bottom_outer_surface" ax="510.0" by="510.0" cz="260" zcut1="-260" zcut2="0" lunit="mm"/>
+		<tube name="Cryo_inner_wall_s" rmin="500.0" rmax="510.0" z="1080" startphi="0" deltaphi="360" lunit="mm" aunit="degree"/>
+		<ellipsoid name="Cryo_inner_bottom_inner_surface_s" ax="500.0" by="500.0" cz="250" zcut1="-250" zcut2="1" lunit="mm"/>
+		<ellipsoid name="Cryo_inner_bottom_outer_surface_s" ax="510.0" by="510.0" cz="260" zcut1="-260" zcut2="0" lunit="mm"/>
 		<subtraction name="Cryo_inner_bottom_s">
-			<first ref="Cryo_inner_bottom_outer_surface"/>
-			<second ref="Cryo_inner_bottom_inner_surface"/>
+			<first ref="Cryo_inner_bottom_outer_surface_s"/>
+			<second ref="Cryo_inner_bottom_inner_surface_s"/>
 		</subtraction>
+		<tube name="Cryo_lid_s" rmin="0" rmax="580.0" z="10" startphi="0" deltaphi="360" lunit="mm" aunit="deg"/>
+		<tube name="lar_main_s" rmin="0" rmax="500.0" z="750" startphi="0" deltaphi="360" lunit="mm" aunit="deg"/>
+		<ellipsoid name="Lar_bottom_s" ax="500.0" by="500.0" cz="250" zcut1="-250" zcut2="0" lunit="mm"/>
+		<union name="Lar_s">
+			<first ref="lar_main_s"/>
+			<second ref="Lar_bottom_s"/>
+			<position name="Lar_s_translation" x="0.000000000000000" y="0.000000000000000" z="-375.000000000000000" unit="mm"/>
+		</union>
+		<tube name="Gar_s" rmin="0" rmax="500.0" z="330" startphi="0" deltaphi="360" lunit="mm" aunit="deg"/>
 	</solids>
 	<structure>
 		<volume name="cryo_inner_wall_l">
@@ -21,6 +30,20 @@
 			<materialref ref="G4_STAINLESS-STEEL"/>
 			<solidref ref="Cryo_inner_bottom_s"/>
 		</volume>
+		<volume name="Cryo_lid_l">
+			<materialref ref="G4_STAINLESS-STEEL"/>
+			<solidref ref="Cryo_lid_s"/>
+		</volume>
+		<volume name="Lar_l">
+			<materialref ref="G4_lAr"/>
+			<solidref ref="Lar_s"/>
+			<auxiliary auxtype="rmg_color" auxvalue="0,0,1,0.1"/>
+		</volume>
+		<volume name="Gar_l">
+			<materialref ref="G4_Ar"/>
+			<solidref ref="Gar_s"/>
+			<auxiliary auxtype="rmg_color" auxvalue="1,0.8,1,0.3"/>
+		</volume>
 		<volume name="World_l">
 			<materialref ref="G4_Galactic"/>
 			<solidref ref="World_s"/>
@@ -29,7 +52,19 @@
 			</physvol>
 			<physvol name="Cryo_inner_bottom_p">
 				<volumeref ref="cryo_inner_bottom_l"/>
-				<position name="Cryo_inner_bottom_p_pos" x="0.000000000000000" y="0.000000000000000" z="-525.000000000000000" unit="mm"/>
+				<position name="Cryo_inner_bottom_p_pos" x="0.000000000000000" y="0.000000000000000" z="-540.000000000000000" unit="mm"/>
+			</physvol>
+			<physvol name="Cryo_lid_p">
+				<volumeref ref="Cryo_lid_l"/>
+				<position name="Cryo_lid_p_pos" x="0.000000000000000" y="0.000000000000000" z="545.000000000000000" unit="mm"/>
+			</physvol>
+			<physvol name="Lar_p">
+				<volumeref ref="Lar_l"/>
+				<position name="Lar_p_pos" x="0.000000000000000" y="0.000000000000000" z="-165.000000000000000" unit="mm"/>
+			</physvol>
+			<physvol name="Gar_p">
+				<volumeref ref="Gar_l"/>
+				<position name="Gar_p_pos" x="0.000000000000000" y="0.000000000000000" z="375.000000000000000" unit="mm"/>
 			</physvol>
 		</volume>
 	</structure>
