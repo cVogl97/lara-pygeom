@@ -1,7 +1,36 @@
 <?xml version="1.0" ?>
 <gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
-	<define/>
-	<materials/>
+	<define>
+		<matrix name="borosilicate_RINDEX" coldim="2" values="2.0664033072200043*eV 1.51 3.0996049608300065*eV 1.53 4.132806614440009*eV 1.55 4.95936793732801*eV 1.58 6.199209921660013*eV 1.63"/>
+		<matrix name="borosilicate_ABSLENGTH" coldim="2" values="2.0664033072200043*eV 1400.0*mm 3.0996049608300065*eV 125.0*mm 4.132806614440009*eV 0.1*mm 4.95936793732801*eV 0.07*mm 6.199209921660013*eV 0.1*mm"/>
+	</define>
+	<materials>
+		<element name="Silicon" formula="Si" Z="14">
+			<atom value="28.09"/>
+		</element>
+		<element name="Oxygen" formula="O" Z="8">
+			<atom value="16.0"/>
+		</element>
+		<element name="Boron" formula="B" Z="5">
+			<atom value="10.811"/>
+		</element>
+		<element name="Sodium" formula="Na" Z="11">
+			<atom value="22.99"/>
+		</element>
+		<element name="Aluminium" formula="Al" Z="13">
+			<atom value="26.981539"/>
+		</element>
+		<material name="borosilicate">
+			<property name="RINDEX" ref="borosilicate_RINDEX"/>
+			<property name="ABSLENGTH" ref="borosilicate_ABSLENGTH"/>
+			<D value="2.23"/>
+			<fraction ref="Silicon" n="0.376"/>
+			<fraction ref="Oxygen" n="0.543"/>
+			<fraction ref="Boron" n="0.04"/>
+			<fraction ref="Sodium" n="0.029"/>
+			<fraction ref="Aluminium" n="0.012"/>
+		</material>
+	</materials>
 	<solids>
 		<box name="World_s" x="5000" y="5000" z="5000" lunit="mm"/>
 		<tube name="Cryo_inner_wall_s" rmin="500.0" rmax="510.0" z="1080" startphi="0" deltaphi="360" lunit="mm" aunit="degree"/>
@@ -20,6 +49,116 @@
 			<position name="Lar_s_translation" x="0.000000000000000" y="0.000000000000000" z="-375.000000000000000" unit="mm"/>
 		</union>
 		<tube name="Gar_s" rmin="0" rmax="500.0" z="330" startphi="0" deltaphi="360" lunit="mm" aunit="deg"/>
+		<genericPolycone name="Pmt_glass_s" startphi="0" deltaphi="6.283185307179586" lunit="mm" aunit="rad">
+			<rzpoint r="0.0" z="0.0"/>
+			<rzpoint r="22.80350850198276" z="2.0"/>
+			<rzpoint r="32.12475680841802" z="4.0"/>
+			<rzpoint r="39.191835884530846" z="6.0"/>
+			<rzpoint r="45.077710678338576" z="8.0"/>
+			<rzpoint r="50.19960159204453" z="10.0"/>
+			<rzpoint r="54.772255750516614" z="12.0"/>
+			<rzpoint r="58.92367945062494" z="14.0"/>
+			<rzpoint r="62.73754856543249" z="16.0"/>
+			<rzpoint r="66.27216610312357" z="18.0"/>
+			<rzpoint r="69.57010852370435" z="20.0"/>
+			<rzpoint r="72.6636084983398" z="22.0"/>
+			<rzpoint r="75.57777451076474" z="24.0"/>
+			<rzpoint r="78.33262411026456" z="26.0"/>
+			<rzpoint r="80.94442537939224" z="28.0"/>
+			<rzpoint r="88.4" z="37.8"/>
+			<rzpoint r="93.8" z="44.5"/>
+			<rzpoint r="96.8" z="51.2"/>
+			<rzpoint r="99.3" z="58.0"/>
+			<rzpoint r="101.0" z="64.7"/>
+			<rzpoint r="101.0" z="81.5"/>
+			<rzpoint r="99.7" z="88.2"/>
+			<rzpoint r="98.0" z="94.9"/>
+			<rzpoint r="95.5" z="101.6"/>
+			<rzpoint r="91.8" z="108.4"/>
+			<rzpoint r="86.8" z="115.1"/>
+			<rzpoint r="80.0" z="121.8"/>
+			<rzpoint r="70.0" z="128.6"/>
+			<rzpoint r="58.6" z="135.3"/>
+			<rzpoint r="48.5" z="142.1"/>
+			<rzpoint r="43.4" z="148.8"/>
+			<rzpoint r="42.25" z="155.0"/>
+			<rzpoint r="42.25" z="220.0"/>
+			<rzpoint r="0" z="220.0"/>
+		</genericPolycone>
+		<genericPolycone name="Pmt_vacuum_s" startphi="0" deltaphi="6.283185307179586" lunit="mm" aunit="rad">
+			<rzpoint r="0.0" z="1.11"/>
+			<rzpoint r="22.66635644394898" z="3.101494127527287"/>
+			<rzpoint r="31.8615586402165" z="5.0783444367433646"/>
+			<rzpoint r="38.864318006474214" z="7.060580991510447"/>
+			<rzpoint r="44.69861226499511" z="9.04325662854375"/>
+			<rzpoint r="49.77623380382211" z="11.026089526257651"/>
+			<rzpoint r="54.309629069245986" z="13.008997796715398"/>
+			<rzpoint r="58.42554422514504" z="14.991948233092883"/>
+			<rzpoint r="62.20686803358503" z="16.974924701255485"/>
+			<rzpoint r="65.71136991863244" z="18.957918388726412"/>
+			<rzpoint r="68.98124359625125" z="20.940924065594913"/>
+			<rzpoint r="72.04843553062608" z="22.923938428573187"/>
+			<rzpoint r="74.93783322337559" z="24.906959287231082"/>
+			<rzpoint r="77.66927920268989" z="26.889985131108805"/>
+			<rzpoint r="80.0999940394774" z="28.720441331525066"/>
+			<rzpoint r="87.52439133047493" z="38.48220924785034"/>
+			<rzpoint r="92.85951133185388" z="45.089560060628905"/>
+			<rzpoint r="95.7720374806558" z="51.61879954491801"/>
+			<rzpoint r="98.24010897827283" z="58.32974387342623"/>
+			<rzpoint r="99.89289304130456" z="64.78008858850137"/>
+			<rzpoint r="99.89169452735803" z="81.43868948449214"/>
+			<rzpoint r="98.61681411423011" z="87.9574956972157"/>
+			<rzpoint r="96.94080890254257" z="94.56801473064768"/>
+			<rzpoint r="94.49129210511636" z="101.13674155938676"/>
+			<rzpoint r="90.86696615104607" z="107.79871151956303"/>
+			<rzpoint r="85.96695469553129" z="114.36642279158725"/>
+			<rzpoint r="79.30470586976918" z="120.93474508237942"/>
+			<rzpoint r="69.4077630216898" z="127.66119471586381"/>
+			<rzpoint r="58.00973737288543" z="134.3599521123731"/>
+			<rzpoint r="47.7628950992322" z="141.27007448209847"/>
+			<rzpoint r="42.4010682048858" z="148.31602141709584"/>
+			<rzpoint r="41.15861538528351" z="154.79756575694773"/>
+			<rzpoint r="41.14" z="218.89"/>
+			<rzpoint r="0" z="218.89"/>
+		</genericPolycone>
+		<genericPolycone name="Pmt_cathode_s" startphi="0" deltaphi="6.283185307179586" lunit="mm" aunit="rad">
+			<rzpoint r="0.0" z="1.0"/>
+			<rzpoint r="22.679948089339714" z="2.9923370518263845"/>
+			<rzpoint r="31.887641341569804" z="4.971481474543571"/>
+			<rzpoint r="38.896774733128474" z="6.955478370730132"/>
+			<rzpoint r="44.73618057622735" z="8.9398708365259"/>
+			<rzpoint r="49.818189170222524" z="10.924404978610497"/>
+			<rzpoint r="54.355474956579116" z="12.909007024067925"/>
+			<rzpoint r="58.47490897721963" z="14.893647056840434"/>
+			<rzpoint r="62.259457996200545" z="16.878310541671606"/>
+			<rzpoint r="65.76694431529373" z="18.862989539393162"/>
+			<rzpoint r="69.03959958005291" z="20.847679338373794"/>
+			<rzpoint r="72.10939861751662" z="22.832376962678545"/>
+			<rzpoint r="75.00125082843218" z="24.81708043894692"/>
+			<rzpoint r="77.73501608542252" z="26.801788406404327"/>
+			<rzpoint r="80.183676424514" z="28.649046244617175"/>
+			<rzpoint r="87.61116336078823" z="38.414602925991296"/>
+			<rzpoint r="92.95271291158008" z="45.031135189755766"/>
+			<rzpoint r="95.0" z="49.61894037462642"/>
+			<rzpoint r="94.8908644626634" z="49.61894037462642"/>
+			<rzpoint r="92.86798420273809" z="45.084248708731344"/>
+			<rzpoint r="87.53227969686705" z="38.476063218590426"/>
+			<rzpoint r="80.10760152902617" z="28.713950869078893"/>
+			<rzpoint r="77.67525528293831" z="26.881967247044763"/>
+			<rzpoint r="74.94359846019891" z="24.898788482841614"/>
+			<rzpoint r="72.0539776294343" z="22.9156146589464"/>
+			<rzpoint r="68.98654868568777" z="20.932447272211174"/>
+			<rzpoint r="65.71642213651074" z="18.94928849333248"/>
+			<rzpoint r="62.211648939277346" z="16.966141595838767"/>
+			<rzpoint r="58.43003192987909" z="14.983011762524479"/>
+			<rzpoint r="54.31379687718536" z="12.999907726474719"/>
+			<rzpoint r="49.780047928040325" z="11.016845476471547"/>
+			<rzpoint r="44.70202756601623" z="9.033857920178491"/>
+			<rzpoint r="38.86726861798824" z="7.051026207803146"/>
+			<rzpoint r="31.86392979488498" z="5.068629621997929"/>
+			<rzpoint r="22.66759204807541" z="3.0915707570090234"/>
+			<rzpoint r="0.0" z="1.1"/>
+		</genericPolycone>
 	</solids>
 	<structure>
 		<volume name="cryo_inner_wall_l">
@@ -34,10 +173,35 @@
 			<materialref ref="G4_STAINLESS-STEEL"/>
 			<solidref ref="Cryo_lid_s"/>
 		</volume>
+		<volume name="Pmt_vacuum_l">
+			<materialref ref="G4_Galactic"/>
+			<solidref ref="Pmt_vacuum_s"/>
+			<auxiliary auxtype="rmg_color" auxvalue="-1"/>
+		</volume>
+		<volume name="Pmt_cathode_l">
+			<materialref ref="G4_Al"/>
+			<solidref ref="Pmt_cathode_s"/>
+			<auxiliary auxtype="rmg_color" auxvalue="0.8,0.5,0.1,1"/>
+		</volume>
+		<volume name="Pmt_glass_l">
+			<materialref ref="borosilicate"/>
+			<solidref ref="Pmt_glass_s"/>
+			<auxiliary auxtype="rmg_color" auxvalue="0.8,0.9,1,0.3"/>
+			<physvol name="Pmt_vacuum_p">
+				<volumeref ref="Pmt_vacuum_l"/>
+			</physvol>
+			<physvol name="Pmt_cathode_p">
+				<volumeref ref="Pmt_cathode_l"/>
+			</physvol>
+		</volume>
 		<volume name="Lar_l">
 			<materialref ref="G4_lAr"/>
 			<solidref ref="Lar_s"/>
 			<auxiliary auxtype="rmg_color" auxvalue="0,0,1,0.1"/>
+			<physvol name="Pmt_glass_p">
+				<volumeref ref="Pmt_glass_l"/>
+				<position name="Pmt_glass_p_pos" x="0.000000000000000" y="0.000000000000000" z="145.000000000000000" unit="mm"/>
+			</physvol>
 		</volume>
 		<volume name="Gar_l">
 			<materialref ref="G4_Ar"/>
@@ -70,6 +234,13 @@
 	</structure>
 	<userinfo>
 		<auxiliary auxtype="RMG_detector_meta" auxvalue=""/>
+		<auxiliary auxtype="RMG_detector" auxvalue="optical">
+			<auxiliary auxtype="Pmt_cathode_p" auxvalue="100"/>
+		</auxiliary>
+		<auxiliary auxtype="RMG_detector" auxvalue="scintillator">
+			<auxiliary auxtype="Lar_p" auxvalue="0"/>
+			<auxiliary auxtype="Gar_p" auxvalue="1"/>
+		</auxiliary>
 	</userinfo>
 	<setup name="Default" version="1.0">
 		<world ref="World_l"/>
