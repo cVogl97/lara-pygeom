@@ -3,6 +3,7 @@ from typing import NamedTuple
 import numpy as np
 import pyg4ometry as pg4
 import pygeomtools
+import pygeomoptics.pmts
 
 from pygeom_lara.cryostat import lar_main_fill
 
@@ -95,6 +96,14 @@ def construct_pmt_solids(reg):
     return PmtSolids(glass_s, vacuum_s, cathode_s)
 
 
+def construct_cathode_surface(reg):
+    surf = pg4.geant4.solid.OpticalSurface(
+        'Pmt_cathode_surface', finish='polished', model='unified',
+        surf_type='dielectric_metal', value=0.01, registry=reg
+    ) # same as what L200 uses; not clear what this does
+    pygeomoptics.pmts.pyg4_pmt_attach_photocathode_reflectivity(surf, reg)
+    pygeomoptics.pmts.pyg4_pmt_attach_photocathode_efficiency(surf, reg) # TODO: update this with the efficiency of the LARA PMT; this here assumes LEGEND PMT
+
 def place_pmt(
     reg,
     mats,
@@ -117,9 +126,11 @@ def place_pmt(
     """
     glass_l = pg4.geant4.LogicalVolume(solids.glass, mats.borosilicate, f"{name}_glass_l", reg)
     glass_l.pygeom_color_rgba = color_pmt_glass
-    vacuum_l = pg4.geant4.LogicalVolume(solids.vacuum, "G4_Galactic", f"{name}_vacuum_l", reg)
+    vacuum_l = pg4.geant4.LogicalVolume(solids.vacuum, "G4_Galactic", f"{name}_vacuum_l", reg) # keep galactic here instead of mats.vacuum to kill optical photons. this avoids the need to black-paint the PMT glass 
     vacuum_l.pygeom_color_rgba = False  # invisible
-    cathode_l = pg4.geant4.LogicalVolume(solids.cathode, "G4_Al", f"{name}_cathode_l", reg)
+    cathode_l = pg4.geant4.LogicalVolume(solids.cathode, "G4_Al", f"{name}_cathode_l", reg) # material choice should not matter here since its functionality is constrained to detecting photons
+    cathode_surface = construct_cathode_surface(reg)
+    pg4.geant4.SkinSurface(f'{name}_cathode_skin', cathode_l, cathode_surface, reg)
     cathode_l.pygeom_color_rgba = color_pmt_cathode
 
     # vacuum and cathode are both daughters of the glass, all sharing the apex as origin
