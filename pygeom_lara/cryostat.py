@@ -9,9 +9,11 @@ cryo_inner_wall_outer_radius = cryo_inner_wall_inner_radius + cryo_steel_thickne
 cryo_inner_wall_height = 1050 + 30 # with 30mm flange thickness on top
 cryo_inner_bottom_height = 250
 lar_main_fill = 750
-color_lar = (0, 0, 1, 0.1)
-color_gar = (1, 0.8, 1, 0.3)
 cryo_lid_radius = 1160/2
+
+color_steel = (0.5, 0.5, 0.5, 0.1)
+color_lar = (0, 0, 1, 0.1)
+color_gar = (1, 0.8, 1, 0.1)
 
 
 def place_cryostat(reg, mats, world_l):
@@ -29,6 +31,7 @@ def place_cryostat(reg, mats, world_l):
         nslice=64
     )
     cryo_inner_wall_l = pg4.geant4.LogicalVolume(cryo_inner_wall_s, 'G4_STAINLESS-STEEL', 'cryo_inner_wall_l', registry=reg)
+    cryo_inner_wall_l.pygeom_color_rgba = color_steel
     cryo_inner_wall_p = pg4.geant4.PhysicalVolume([0, 0, 0], [0, 0, 0], cryo_inner_wall_l, 'Cryo_inner_wall_p', world_l, registry=reg)
 
     cryo_inner_bottom_inner_surface_s = pg4.geant4.solid.Ellipsoid(
@@ -68,6 +71,7 @@ def place_cryostat(reg, mats, world_l):
         'cryo_inner_bottom_l', 
         registry=reg
     )
+    cryo_inner_bottom_l.pygeom_color_rgba = color_steel
     cryo_inner_bottom_p = pg4.geant4.PhysicalVolume([0, 0, 0], [0, 0, -cryo_inner_wall_height/2], cryo_inner_bottom_l, 'Cryo_inner_bottom_p', world_l, registry=reg)
 
 
@@ -90,6 +94,8 @@ def place_cryostat(reg, mats, world_l):
         'Cryo_lid_l',
         registry=reg
     )
+    cryo_lid_l.pygeom_color_rgba = color_steel
+
     cryo_lid_p = pg4.geant4.PhysicalVolume(
         [0, 0, 0],
         [0, 0, (cryo_inner_wall_height+cryo_steel_thickness)/2],

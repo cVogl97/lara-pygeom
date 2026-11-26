@@ -230,14 +230,17 @@
 		<volume name="cryo_inner_wall_l">
 			<materialref ref="G4_STAINLESS-STEEL"/>
 			<solidref ref="Cryo_inner_wall_s"/>
+			<auxiliary auxtype="rmg_color" auxvalue="0.5,0.5,0.5,0.1"/>
 		</volume>
 		<volume name="cryo_inner_bottom_l">
 			<materialref ref="G4_STAINLESS-STEEL"/>
 			<solidref ref="Cryo_inner_bottom_s"/>
+			<auxiliary auxtype="rmg_color" auxvalue="0.5,0.5,0.5,0.1"/>
 		</volume>
 		<volume name="Cryo_lid_l">
 			<materialref ref="G4_STAINLESS-STEEL"/>
 			<solidref ref="Cryo_lid_s"/>
+			<auxiliary auxtype="rmg_color" auxvalue="0.5,0.5,0.5,0.1"/>
 		</volume>
 		<volume name="Pmt_vacuum_l">
 			<materialref ref="G4_Galactic"/>
@@ -272,7 +275,7 @@
 		<volume name="Gar_l">
 			<materialref ref="gaseousargon"/>
 			<solidref ref="Gar_s"/>
-			<auxiliary auxtype="rmg_color" auxvalue="1,0.8,1,0.3"/>
+			<auxiliary auxtype="rmg_color" auxvalue="1,0.8,1,0.1"/>
 		</volume>
 		<volume name="World_l">
 			<materialref ref="G4_Galactic"/>

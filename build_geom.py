@@ -29,5 +29,5 @@ logger.info('Placed cryostat')
 place_pmts(reg, mats, lar_l)
 logger.info('Placed PMT')
 
-pygeomtools.write_pygeom(reg, str(Path(__file__).parent / "geometry.gdml"))
-logger.info('Wrote geometry.gdml')
+pygeomtools.write_pygeom(reg, str(Path(__file__).parent / "lara-geometry.gdml"))
+logger.info('Wrote GDML file.')
