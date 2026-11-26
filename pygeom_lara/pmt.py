@@ -103,12 +103,14 @@ def construct_cathode_surface(reg):
     ) # same as what L200 uses; not clear what this does
     pygeomoptics.pmts.pyg4_pmt_attach_photocathode_reflectivity(surf, reg)
     pygeomoptics.pmts.pyg4_pmt_attach_photocathode_efficiency(surf, reg) # TODO: update this with the efficiency of the LARA PMT; this here assumes LEGEND PMT
+    return surf
 
 def place_pmt(
     reg,
     mats,
     mother_l,
     solids,
+    cathode_surface,
     apex_position=pmt_default_apex,
     facing="down",
     name="Pmt",
@@ -129,8 +131,7 @@ def place_pmt(
     vacuum_l = pg4.geant4.LogicalVolume(solids.vacuum, "G4_Galactic", f"{name}_vacuum_l", reg) # keep galactic here instead of mats.vacuum to kill optical photons. this avoids the need to black-paint the PMT glass 
     vacuum_l.pygeom_color_rgba = False  # invisible
     cathode_l = pg4.geant4.LogicalVolume(solids.cathode, "G4_Al", f"{name}_cathode_l", reg) # material choice should not matter here since its functionality is constrained to detecting photons
-    cathode_surface = construct_cathode_surface(reg)
-    pg4.geant4.SkinSurface(f'{name}_cathode_skin', cathode_l, cathode_surface, reg)
+    pg4.geant4.SkinSurface(f'{name}_cathode_skin', cathode_l, cathode_surface, reg) # add reflectivity and quantum efficiency
     cathode_l.pygeom_color_rgba = color_pmt_cathode
 
     # vacuum and cathode are both daughters of the glass, all sharing the apex as origin
@@ -138,7 +139,6 @@ def place_pmt(
     cathode_p = pg4.geant4.PhysicalVolume(
         [0, 0, 0], [0, 0, 0], cathode_l, f"{name}_cathode_p", glass_l, reg
     )
-    # TODO: needs an optical skin surface with EFFICIENCY before it can detect photons
     cathode_p.set_pygeom_active_detector(pygeomtools.RemageDetectorInfo("optical", uid=uid))
 
     # the solids' +z points from the window to the base, i.e. "down" needs no rotation
@@ -146,3 +146,9 @@ def place_pmt(
     return pg4.geant4.PhysicalVolume(
         rotation, list(apex_position), glass_l, f"{name}_glass_p", mother_l, reg
     )
+
+def place_pmts(reg, mats, mother_l):
+    """ Place all LARA PMTs (currently there is only one forseen) """
+    pmt_solids = construct_pmt_solids(reg)
+    cathode_surface = construct_cathode_surface(reg)
+    place_pmt(reg, mats, mother_l, pmt_solids, cathode_surface)

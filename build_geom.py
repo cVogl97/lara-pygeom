@@ -3,8 +3,13 @@ import pygeomtools
 from pygeomtools.materials import LegendMaterialRegistry
 
 from pygeom_lara.cryostat import place_cryostat
-from pygeom_lara.pmt import construct_pmt_solids, place_pmt
+from pygeom_lara.pmt import place_pmts
 from pathlib import Path
+
+import logging
+logging.basicConfig()
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.INFO)
 
 # Get the pyg4ometry registry. This registry will keep track of the geometry
 reg = pg4.geant4.Registry()
@@ -17,12 +22,12 @@ world_l = pg4.geant4.LogicalVolume(world_s, 'G4_Galactic', 'World_l', registry=r
 reg.setWorld(world_l)
 
 # place the cryostat and argon volumes
-lar_l, lar_p = place_cryostat(reg, world_l)
+lar_l, lar_p = place_cryostat(reg, mats, world_l)
+logger.info('Placed cryostat')
 
 # place the PMT in the LAr volume
-pmt_solids = construct_pmt_solids(reg)
-place_pmt(reg, mats, lar_l, pmt_solids)
-
+place_pmts(reg, mats, lar_l)
+logger.info('Placed PMT')
 
 pygeomtools.write_pygeom(reg, str(Path(__file__).parent / "geometry.gdml"))
-print('Successfully wrote geometry.gdml')
+logger.info('Wrote geometry.gdml')

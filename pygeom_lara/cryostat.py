@@ -1,5 +1,6 @@
 import pyg4ometry as pg4
 import pygeomtools
+import pygeomoptics
 
 # Let's define geometry parameters here (values from AI-generated technical drawings based on a CAD model in STEP format, 20 November 2026)
 cryo_inner_wall_inner_radius = 1000/2
@@ -13,7 +14,7 @@ color_gar = (1, 0.8, 1, 0.3)
 cryo_lid_radius = 1160/2
 
 
-def place_cryostat(reg, world_l):
+def place_cryostat(reg, mats, world_l):
     # Define the inner cryostat; first the wall, then the bottom
     cryo_inner_wall_s = pg4.geant4.solid.Tubs(
         'Cryo_inner_wall_s', 
@@ -98,6 +99,22 @@ def place_cryostat(reg, world_l):
         registry=reg
     )
 
+
+    def construct_steel_surface(registry):
+        # use LEGEND values for steel reflectivity
+        # LARA might have different steel, but hopefully doesn't make a huge difference
+        surf = pg4.geant4.solid.OpticalSurface(
+            'Steel_surface', finish='polished', model='unified',
+            surf_type='dielectric_metal', value=0, registry=registry
+        )
+        pygeomoptics.steel.pyg4_steel_attach_reflectivity(surf, registry)
+        return surf
+
+    # Attach optical surface to steel volumes for reflectivity
+    steel_surface = construct_steel_surface(reg)
+    for lv in (cryo_inner_wall_l, cryo_inner_bottom_l, cryo_lid_l):
+        pg4.geant4.SkinSurface(f'{lv.name}_skin', lv, steel_surface, reg)
+
     # Define liquid argon volumes
     lar_main_s = pg4.geant4.solid.Tubs(
         'lar_main_s', 
@@ -130,7 +147,7 @@ def place_cryostat(reg, world_l):
         registry=reg
     )
 
-    lar_l = pg4.geant4.LogicalVolume(lar_s, 'G4_lAr', 'Lar_l', registry=reg)
+    lar_l = pg4.geant4.LogicalVolume(lar_s, mats.liquidargon, 'Lar_l', registry=reg)
     lar_l.pygeom_color_rgba = color_lar
     lar_p = pg4.geant4.PhysicalVolume(
         [0, 0, 0], [0, 0, -(cryo_inner_wall_height-lar_main_fill)/2], 
@@ -155,7 +172,7 @@ def place_cryostat(reg, world_l):
         aunit='deg',
         nslice=64
     )
-    gar_l = pg4.geant4.LogicalVolume(gar_s, 'G4_Ar', 'Gar_l', registry=reg)
+    gar_l = pg4.geant4.LogicalVolume(gar_s, mats.gaseousargon, 'Gar_l', registry=reg)
     gar_l.pygeom_color_rgba = color_gar
     gar_p = pg4.geant4.PhysicalVolume(
         [0, 0, 0], 
