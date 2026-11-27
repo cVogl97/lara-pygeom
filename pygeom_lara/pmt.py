@@ -30,8 +30,8 @@ pmt_cathode_epsilon = 0.01  # gap between cathode and vacuum, so their faces do 
 color_pmt_glass = (0.8, 0.9, 1, 0.3)
 color_pmt_cathode = (0.8, 0.5, 0.1, 1)
 
-# default placement in LAr coordinates: on axis, looking down, base 10 mm below the LAr surface
-pmt_default_apex = (0, 0, lar_main_fill / 2 - 10 - pmt_length)
+# placement in LAr coordinates: on axis, looking down, base 10 mm below the LAr surface
+pmt_apex = (0, 0, lar_main_fill / 2 - 10 - pmt_length)
 
 class PmtSolids(NamedTuple):
     glass: pg4.geant4.solid.GenericPolycone
@@ -111,7 +111,6 @@ def place_pmt(
     mother_l,
     solids,
     cathode_surface,
-    apex_position=pmt_default_apex,
     facing="down",
     name="Pmt",
     uid=100,
@@ -119,7 +118,6 @@ def place_pmt(
     """Place one R15424-41 into mother_l.
 
     solids: the PmtSolids from construct_pmt_solids(reg).
-    apex_position: position (mm) of the window apex in mother_l's coordinates.
     facing: "down" (window towards -z) or "up" (window towards +z).
     name, uid: must be unique per PMT.
 
@@ -144,7 +142,7 @@ def place_pmt(
     # the solids' +z points from the window to the base, i.e. "down" needs no rotation
     rotation = {"down": [0, 0, 0], "up": [np.pi, 0, 0]}[facing]
     return pg4.geant4.PhysicalVolume(
-        rotation, list(apex_position), glass_l, f"{name}_glass_p", mother_l, reg
+        rotation, list(pmt_apex), glass_l, f"{name}_glass_p", mother_l, reg
     )
 
 def place_pmts(reg, mats, mother_l):
