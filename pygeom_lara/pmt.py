@@ -23,7 +23,7 @@ pmt_outer_r = list(np.sqrt(pmt_window_radius**2 - (pmt_window_radius - _z_window
     86.8, 80.0, 70.0, 58.6, 48.5, 43.4, 42.25, 42.25,
 ]
 pmt_length = pmt_outer_z[-1]
-pmt_glass_thickness = 1  # TODO: not on the data sheet; assumption; but similar as in LEGEND-200; # this is only the glass in front of the cathode, the code adds little bit extra glass 
+pmt_glass_thickness = 1  # not on the data sheet but similar as in LEGEND-200; this is only the glass in front of the cathode, the code adds little bit extra glass 
 pmt_cathode_radius = 190 / 2  # "Ø190 min." effective photocathode
 pmt_cathode_thickness = 0.1  # optically irrelevant (dielectric_metal surface); LEGEND-200 uses 0.16
 pmt_cathode_epsilon = 0.01  # gap between cathode and vacuum, so their faces do not coincide
@@ -102,7 +102,7 @@ def construct_cathode_surface(reg):
         surf_type='dielectric_metal', value=0.01, registry=reg
     ) # same as what L200 uses; not clear what this does
     pygeomoptics.pmts.pyg4_pmt_attach_photocathode_reflectivity(surf, reg)
-    pygeomoptics.pmts.pyg4_pmt_attach_photocathode_efficiency(surf, reg) # TODO: update this with the efficiency of the LARA PMT; this here assumes LEGEND PMT
+    pygeomoptics.pmts.pyg4_pmt_attach_photocathode_efficiency(surf, reg, name='r7081')
     return surf
 
 def place_pmt(
