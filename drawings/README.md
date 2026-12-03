@@ -22,3 +22,22 @@ Needs Python with `cadquery-ocp`, `numpy`, `matplotlib` (separate from the pixi 
 2. `python scripts/compute.py <view ...>` and `python scripts/iso_poly.py` – projections/sections cached in `cache/`
    (the full-assembly views `asm_A`, `asm_B`, `asm_top` take 10–80 min each).
 3. `python scripts/sheet_*.py <output-basename>` – writes .pdf/.svg/.png.
+
+# LArA – drawings from the GDML geometry (`gdml/`)
+
+Generated directly from the exported GDML (exact x–z sections; all solids must be axisymmetric and
+translated along z only). Needs only `numpy` and `matplotlib`.
+
+| Sheet | File | Content |
+|---|---|---|
+| 1 (A3) | gdml_sheet1_ga | General arrangement: cryostat, LAr/GAr, PMT, WLSR; parts list with volumes and masses |
+| 2 (A3) | gdml_sheet2_steel | Steel parts: wall, bottom head, lid |
+| 3 (A3) | gdml_sheet3_argon | Argon volumes |
+| 4 (A2) | gdml_sheet4_pmt | PMT: section 1:1, layer details at the apex and the cathode rim, outer profile table |
+
+From the repository root:
+
+    python drawings/scripts/make_gdml_drawings.py lara-geometry.gdml drawings/gdml/   # sheets 1–3 (+ LArA_gdml_drawings.pdf)
+    python drawings/scripts/make_pmt_drawing.py   lara-geometry.gdml drawings/gdml/   # sheet 4
+
+`scripts/gdmllib.py` holds the shared GDML parsing (solids, placements, densities) and drawing helpers.
